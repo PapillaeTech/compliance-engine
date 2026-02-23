@@ -1,0 +1,16 @@
+---
+alwaysApply: false
+description: Compliance AML engine architecture and constraints
+---
+Use `ComplianceEngine.check()` as the only public orchestration method.
+
+Provider integrations must stay isolated under `src/providers/*` and map provider-specific payloads to internal types.
+
+Store shared domain types in [src/core/types.ts](mdc:src/core/types.ts).
+
+When changing screening or decision behavior, ensure risk evaluator priority remains:
+1. any blocked check/rule -> blocked
+2. any review check/rule -> review
+3. otherwise clear
+
+Proof bundles must include checks, rule triggers, policy version, and signed hash.
